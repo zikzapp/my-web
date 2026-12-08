@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOT PUS KONTAK</title>
+  <style>
+    :root {
+      --void: #050609;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-strong: rgba(255, 255, 255, 0.08);
+      --glass-input: rgba(255, 255, 255, 0.035);
+      --glass-input-focus: rgba(255, 255, 255, 0.075);
+      --rim: rgba(255, 255, 255, 0.14);
+      --rim-bright: rgba(255, 255, 255, 0.28);
+      --txt: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.62);
+      --fire: #ff5e1a;
+      --crimson: #ef4444;
+      --gold: #fbbf24;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --r-card: 22px;
+      --r-item: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--txt);
+      background-color: var(--void);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 94, 26, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(239, 68, 68, 0.22), transparent 38%),
+        radial-gradient(circle at 52% 82%, rgba(251, 191, 36, 0.14), transparent 45%),
+        radial-gradient(circle at 78% 58%, rgba(249, 115, 22, 0.12), transparent 40%);
+      background-attachment: fixed;
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .glass {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--rim);
+      box-shadow:
+        inset 0 1px 0 var(--rim-bright),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+        0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--r-card);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--err);
+      box-shadow: 0 0 8px var(--err);
+    }
+
+    .badge.online {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.38);
+    }
+
+    .badge.online::before {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .badge.connecting {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+
+    .badge.connecting::before {
+      background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+    }
+
+    .card {
+      border-radius: var(--r-card);
+      padding: 17px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .head h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      color: var(--txt);
+      background: var(--glass-input);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-item);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    select option {
+      background: #10141e;
+      color: #f8fafc;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255, 94, 26, 0.7);
+      background: var(--glass-input-focus);
+    }
+
+    input:disabled {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.26);
+      background: rgba(251, 191, 36, 0.05);
+      cursor: not-allowed;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--r-item);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, rgba(255, 94, 26, 0.85), rgba(239, 68, 68, 0.82));
+      color: #fff;
+      border-color: rgba(255, 160, 120, 0.35);
+    }
+
+    .run {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.88), rgba(249, 115, 22, 0.82));
+      color: #120902;
+      border-color: rgba(254, 240, 138, 0.45);
+    }
+
+    .ghost {
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--txt);
+    }
+
+    .ghost:hover {
+      background: var(--glass-bg-strong);
+    }
+
+    .danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.32);
+    }
+
+    .auth-box {
+      border-radius: 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(14px);
+      padding: 15px;
+      min-height: 98px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .code {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      user-select: all;
+    }
+
+    .qr {
+      width: 204px;
+      height: 204px;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      border-radius: var(--r-item);
+      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .stat .k {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .stat .v {
+      margin-top: 3px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .log {
+      font-size: 0.8rem;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.73rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 24, 34, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #fff;
+      border: 1px solid var(--rim-bright);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar glass">
+      <h1 class="title">BOT PUS KONTAK</h1>
+      <div id="badge" class="badge">Terputus</div>
+    </div>
+
+    <div class="card glass">
+      <div class="head">
+        <h2>Koneksi WA</h2>
+        <span class="meta">Pairing / QR</span>
+      </div>
+      <div>
+        <label for="botNumber">Nomor Bot</label>
+        <input id="botNumber" type="text" placeholder="6283187183179" autocomplete="tel" />
+      </div>
+      <div class="btns">
+        <button class="primary" type="button" onclick="auth('pairing', false)">Pairing Code</button>
+        <button class="ghost" type="button" onclick="auth('qr', false)">QR Code</button>
+        <button class="danger" type="button" onclick="auth('pairing', true)">Reset Sesi & Kode Baru</button>
+      </div>
+      <div id="authBox" class="auth-box">
+        <span style="font-size:0.8rem;color:var(--muted)">Masukkan nomor bot lalu pilih Pairing Code atau QR Code.</span>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <div class="head">
+        <h2>Pengaturan Kirim</h2>
+        <span id="numCount" class="meta">0 nomor</span>
+      </div>
+      <div class="row">
+        <div>
+          <label for="delayMinutes">Jeda Antar Nomor</label>
+          <select id="delayMinutes">
+            <option value="1">1 Menit</option>
+            <option value="2">2 Menit</option>
+            <option value="3">3 Menit</option>
+            <option value="4">4 Menit</option>
+            <option value="5">5 Menit</option>
+            <option value="6" selected>6 Menit</option>
+            <option value="7">7 Menit</option>
+            <option value="8">8 Menit</option>
+            <option value="9">9 Menit</option>
+            <option value="10">10 Menit</option>
+            <option value="12">12 Menit</option>
+            <option value="15">15 Menit</option>
+            <option value="20">20 Menit</option>
+            <option value="30">30 Menit</option>
+          </select>
+        </div>
+        <div>
+          <label>Aturan</label>
+          <input type="text" value="Maks 1 Chat / Nomor" disabled />
+        </div>
+      </div>
+      <div>
+        <label for="messageText">Teks Chat</label>
+        <textarea id="messageText" placeholder="Tulis pesan yang ingin dikirim..."></textarea>
+      </div>
+      <div>
+        <label for="targets">Nomor Target (koma, spasi, atau baris baru)</label>
+        <textarea id="targets" oninput="countNums()" placeholder="6288905065367, 6288983463460&#10;6285234454300"></textarea>
+      </div>
+      <div class="btns">
+        <button class="run" type="button" onclick="startSend()">Kirim / Masuk Antrean</button>
+        <button class="ghost" type="button" onclick="clearNums()">Hapus Nomor</button>
+        <button class="danger" type="button" onclick="resetState()">Reset Antrean & Riwayat 1x Chat</button>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <div class="head">
+        <h2>Status Antrean</h2>
+        <span class="meta">Real-Time</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">Antrean</div><div id="sQueue" class="v">0</div></div>
+        <div class="stat"><div class="k">Sudah 1x Chat</div><div id="sSent" class="v">0</div></div>
+        <div class="stat"><div class="k">Estimasi</div><div id="sEst" class="v">0 mnt</div></div>
+        <div class="stat"><div class="k">Target Saat Ini</div><div id="sCur" class="v">-</div></div>
+      </div>
+      <div id="sLog" class="log">Menunggu status...</div>
+      <div id="sChips" class="chips"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let initForm = false;
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function norm(v) {
+      let d = String(v || '').replace(/\D/g, '');
+      if (d.startsWith('0')) d = '62' + d.slice(1);
+      return d;
+    }
+
+    function countNums() {
+      const list = document.getElementById('targets').value
+        .split(/[\s,;\n]+/)
+        .map((x) => norm(x.trim()))
+        .filter((n, i, a) => n.length >= 9 && a.indexOf(n) === i);
+      document.getElementById('numCount').textContent = list.length + ' nomor';
+    }
+
+    function clearNums() {
+      document.getElementById('targets').value = '';
+      countNums();
+    }
+
+    function render(s) {
+      if (!s) return;
+      const badge = document.getElementById('badge');
+      badge.className = 'badge';
+      if (s.isConnected) {
+        badge.classList.add('online');
+        badge.textContent = 'Terhubung • ' + (s.botNumber || 'WA');
+      } else if (s.connectionStatus === 'connecting') {
+        badge.classList.add('connecting');
+        badge.textContent = 'Menghubungkan...';
+      } else {
+        badge.textContent = 'Terputus';
+      }
+
+      if (!initForm) {
+        if (s.botNumber) document.getElementById('botNumber').value = s.botNumber;
+        if (s.delayMinutes) document.getElementById('delayMinutes').value = String(s.delayMinutes);
+        if (s.messageText) document.getElementById('messageText').value = s.messageText;
+        initForm = true;
+      }
+
+      const box = document.getElementById('authBox');
+      if (s.isConnected) {
+        box.innerHTML = '<div style="color:#86efac;font-weight:700">WA Terhubung</div><div style="color:var(--muted);font-size:0.78rem">Siap mengeksekusi antrean dari web.</div>';
+      } else if (s.qrDataUrl) {
+        box.innerHTML = `<img class="qr" src="${s.qrDataUrl}" alt="QR" /><div style="color:var(--muted);font-size:0.76rem">Scan QR di WA → Perangkat Tertaut</div>`;
+      } else if (s.pairingCode) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:0.76rem">Pairing Code (${s.botNumber || ''})</div><div class="code" onclick="copyCode('${s.pairingCode}')">${s.pairingCode}</div><div style="color:var(--muted);font-size:0.74rem">Ketuk untuk salin • WA → Perangkat Tertaut → Tautkan dengan nomor telepon</div>`;
+      } else {
+        box.innerHTML = '<span style="font-size:0.8rem;color:var(--muted)">Belum ada kode aktif.</span>';
+      }
+
+      document.getElementById('sQueue').textContent = s.queueCount ?? 0;
+      document.getElementById('sSent').textContent = s.sentCount ?? 0;
+      document.getElementById('sEst').textContent = (s.estMinutes ?? 0) + ' mnt';
+      document.getElementById('sCur').textContent = s.currentTarget || '-';
+      document.getElementById('sLog').textContent = s.lastActivity || 'Siap.';
+
+      const prev = Array.isArray(s.queuePreview) ? s.queuePreview : [];
+      document.getElementById('sChips').innerHTML = prev.map((x, i) => `<span class="chip">#${i + 1} ${x.phone}</span>`).join('');
+    }
+
+    function copyCode(c) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(c).then(() => toast('Disalin: ' + c)).catch(() => {});
+      }
+    }
+
+    async function auth(mode, resetSession) {
+      const botNumber = document.getElementById('botNumber').value.trim();
+      if (!botNumber && mode === 'pairing') return toast('Isi nomor bot dulu');
+      const r = await fetch(mode === 'qr' ? '/api/auth/qr' : '/api/auth/pairing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ botNumber, resetSession })
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) return toast(j.error || 'Gagal');
+      if (j.state) render(j.state);
+    }
+
+    async function startSend() {
+      const botNumber = document.getElementById('botNumber').value.trim();
+      const delayMinutes = document.getElementById('delayMinutes').value;
+      const messageText = document.getElementById('messageText').value;
+      const targets = document.getElementById('targets').value;
+      const r = await fetch('/api/queue/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ botNumber, delayMinutes, messageText, targets })
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) return toast(j.error || 'Gagal masuk antrean');
+      if (j.state) render(j.state);
+      toast(`Masuk ${j.added} nomor (skip ${j.skippedSent} sudah chat)`);
+    }
+
+    async function resetState() {
+      const r = await fetch('/api/queue/reset', { method: 'POST' });
+      const j = await r.json();
+      if (j.state) render(j.state);
+      toast('Antrean & riwayat direset');
+    }
+
+    function connectWs() {
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      const ws = new WebSocket(`${proto}://${location.host}`);
+      ws.onmessage = (e) => {
+        try {
+          const m = JSON.parse(e.data);
+          if (m.type === 'state') render(m.data);
+        } catch {}
+      };
+      ws.onclose = () => setTimeout(connectWs, 2500);
+    }
+
+    fetch('/api/state').then((r) => r.json()).then(render).catch(() => {});
+    connectWs();
+  </script>
+</body>
+</html>
